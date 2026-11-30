@@ -39,3 +39,14 @@ body :focus-visible {outline:3px solid var(--blue);outline-offset:3px}
 }
 
 @media(max-width:420px){.contact-columns{display:block}.contact-column input,.contact-column select,.contact-column textarea{min-width:0;max-width:100%}.contact-methods>div{grid-template-columns:minmax(0,1fr)}.contact-column{overflow-wrap:anywhere}}
+
+/* The model's silhouette stays intact beside the editorial panel. */
+.home-page .hero__visual {background:var(--navy);isolation:isolate}
+.home-page .hero__visual .hero__image-wrap {position:absolute;inset:0 18% 0 0;width:auto;height:auto;display:grid;place-items:center;background:var(--navy)}
+.home-page .hero__visual .hero__image {width:100%;height:100%;object-fit:contain;mix-blend-mode:luminosity;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 85%,transparent)}
+.home-page .hero__wash {pointer-events:none;width:16%}
+@media(max-width:700px){
+ .home-page .hero__visual .hero__image-wrap {inset:0}
+ .home-page .hero__visual {min-height:0;aspect-ratio:3/2}
+ .home-page .hero__visual .hero__panel,.home-page .hero__visual .hero__wash {display:none}
+}
